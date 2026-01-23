@@ -6,6 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="56161fa2-fb69-45dc-9c5e-5b40ed61cf63" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/app.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/app.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/features/ble/data/coordinator/ble_device_coordinator.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/features/ble/data/coordinator/ble_device_coordinator.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

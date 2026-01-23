@@ -1,3 +1,5 @@
+import 'dart:developer' as dev;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -30,6 +32,7 @@ class _HomePage extends StatelessWidget {
     return BlocListener<BleDeviceBloc, BleDeviceState>(
       listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) {
+        dev.log('BLE status changed: ${state.status}', name: 'UI');
         switch (state.status) {
           case BleStatus.connected:
             ScaffoldMessenger.of(context).showSnackBar(
@@ -65,7 +68,7 @@ class _HomePage extends StatelessWidget {
             previous.discoveredDevices.isEmpty &&
             current.status == BleStatus.scanning,
         listener: (context, state) {
-          // Auto-connect to the first discovered FallDetector
+          dev.log('Auto-connecting to: ${state.discoveredDevices.first.name} (${state.discoveredDevices.first.remoteId})', name: 'UI');
           context
               .read<BleDeviceBloc>()
               .add(BleConnectToDeviceRequested(state.discoveredDevices.first));
@@ -114,7 +117,9 @@ class _HomePage extends StatelessWidget {
   }
 
   Future<void> _startScan(BuildContext context) async {
+    dev.log('Scan button pressed, requesting permissions...', name: 'UI');
     final granted = await BlePermissionHandler.requestPermissions();
+    dev.log('Permissions granted: $granted', name: 'UI');
     if (!granted) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

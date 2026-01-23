@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer' as dev;
 
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:rxdart/rxdart.dart';
@@ -77,36 +78,55 @@ class BleDeviceCoordinator {
   // PUBLIC API
   // ========================================
 
+  void _log(String message) {
+    dev.log(message, name: 'BLE');
+  }
+
   /// Check if Bluetooth adapter is on.
   Future<bool> isBluetoothAvailable() async {
     final adapterState = await FlutterBluePlus.adapterState.first;
+    _log('adapterState: $adapterState');
     return adapterState == BluetoothAdapterState.on;
   }
 
   /// Start scanning for FallDetector devices.
   Future<void> startScan() async {
-    if (_statusController.value == BleCoordinatorStatus.scanning) return;
+    if (_statusController.value == BleCoordinatorStatus.scanning) {
+      _log('startScan: already scanning, skipping');
+      return;
+    }
 
+    _log('startScan: beginning scan...');
     _statusController.add(BleCoordinatorStatus.scanning);
     _discoveredDevicesController.add([]);
 
-    await FlutterBluePlus.startScan(
-      timeout: const Duration(seconds: BleConstants.scanTimeoutSeconds),
-      androidUsesFineLocation: false,
-    );
-
     _scanSubscription = FlutterBluePlus.scanResults.listen((results) {
+      _log('scanResults: received ${results.length} raw results');
+      for (final r in results) {
+        _log('  device: "${r.advertisementData.advName}" rssi=${r.rssi} id=${r.device.remoteId}');
+      }
+
       final fallDetectorDevices = results
           .where((r) => r.advertisementData.advName
               .startsWith(BleConstants.deviceNamePrefix))
           .map((r) => DiscoveredDevice.fromScanResult(r))
           .toList();
 
+      _log('scanResults: ${fallDetectorDevices.length} FallDetector device(s) matched');
       _discoveredDevicesController.add(fallDetectorDevices);
     });
 
-    // Listen for scan completion
+    _log('startScan: calling FlutterBluePlus.startScan()');
+    await FlutterBluePlus.startScan(
+      timeout: const Duration(seconds: BleConstants.scanTimeoutSeconds),
+      androidUsesFineLocation: false,
+    );
+    _log('startScan: scan started, listening for completion');
+
+    // Listen for scan completion — now that scan is active, isScanning is true.
+    // When it flips to false, the scan has finished.
     FlutterBluePlus.isScanning.where((scanning) => !scanning).first.then((_) {
+      _log('startScan: scan completed (timeout or stopped)');
       if (_statusController.value == BleCoordinatorStatus.scanning) {
         _statusController.add(BleCoordinatorStatus.idle);
       }
@@ -115,31 +135,45 @@ class BleDeviceCoordinator {
 
   /// Stop an active scan.
   Future<void> stopScan() async {
+    _log('stopScan: stopping...');
     await FlutterBluePlus.stopScan();
     await _scanSubscription?.cancel();
     _scanSubscription = null;
     if (_statusController.value == BleCoordinatorStatus.scanning) {
       _statusController.add(BleCoordinatorStatus.idle);
     }
+    _log('stopScan: done');
   }
 
   /// Connect to a discovered device, discover services, and build
   /// the characteristic map.
   Future<void> connectToDevice(DiscoveredDevice device) async {
+    _log('connectToDevice: "${device.name}" (${device.remoteId})');
     await stopScan();
     _statusController.add(BleCoordinatorStatus.connecting);
 
     try {
+      _log('connectToDevice: calling device.connect()...');
       await device.device.connect(
         timeout:
             const Duration(seconds: BleConstants.connectionTimeoutSeconds),
         autoConnect: false,
       );
+      _log('connectToDevice: connected successfully');
 
       _connectedDevice = device.device;
       _listenToConnectionState(device.device);
 
+      _log('connectToDevice: discovering services...');
       final services = await device.device.discoverServices();
+      _log('connectToDevice: found ${services.length} service(s)');
+      for (final s in services) {
+        _log('  service: ${s.uuid}');
+        for (final c in s.characteristics) {
+          _log('    char: ${c.uuid} props=[read=${c.properties.read}, write=${c.properties.write}, notify=${c.properties.notify}]');
+        }
+      }
+
       final characteristicMap = _buildCharacteristicMap(services);
 
       _activeConnection = BleDeviceConnection(
@@ -151,7 +185,9 @@ class BleDeviceCoordinator {
       _connectionController.add(_activeConnection);
       _statusController.add(BleCoordinatorStatus.connected);
       _reconnectionHandler.reset();
+      _log('connectToDevice: done, status=connected');
     } catch (e) {
+      _log('connectToDevice: ERROR $e');
       _statusController.add(BleCoordinatorStatus.error);
       rethrow;
     }
