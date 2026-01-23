@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'core/utils/ble_permission_handler.dart';
+import 'features/ble/presentation/bloc/ble_device_bloc.dart';
+import 'features/ble/presentation/bloc/ble_device_event.dart';
+import 'features/ble/presentation/bloc/ble_device_state.dart';
 
 class OporaApp extends StatelessWidget {
   const OporaApp({super.key});
@@ -11,11 +17,138 @@ class OporaApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: const Scaffold(
-        body: Center(
-          child: Text('Opora Mobile'),
+      home: const _HomePage(),
+    );
+  }
+}
+
+class _HomePage extends StatelessWidget {
+  const _HomePage();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocListener<BleDeviceBloc, BleDeviceState>(
+      listenWhen: (previous, current) => previous.status != current.status,
+      listener: (context, state) {
+        switch (state.status) {
+          case BleStatus.connected:
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('FallDetector connected'),
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+            break;
+          case BleStatus.bluetoothOff:
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Bluetooth is off'),
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+            break;
+          case BleStatus.error:
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(state.errorMessage ?? 'Connection error'),
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+            break;
+          default:
+            break;
+        }
+      },
+      child: BlocListener<BleDeviceBloc, BleDeviceState>(
+        listenWhen: (previous, current) =>
+            current.discoveredDevices.isNotEmpty &&
+            previous.discoveredDevices.isEmpty &&
+            current.status == BleStatus.scanning,
+        listener: (context, state) {
+          // Auto-connect to the first discovered FallDetector
+          context
+              .read<BleDeviceBloc>()
+              .add(BleConnectToDeviceRequested(state.discoveredDevices.first));
+        },
+        child: Scaffold(
+          appBar: AppBar(
+            title: const Text('Opora'),
+          ),
+          body: Center(
+            child: BlocBuilder<BleDeviceBloc, BleDeviceState>(
+              builder: (context, state) {
+                return Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      _statusText(state.status),
+                      style: Theme.of(context).textTheme.bodyLarge,
+                    ),
+                    const SizedBox(height: 24),
+                    FilledButton.icon(
+                      onPressed: state.isScanning
+                          ? null
+                          : () => _startScan(context),
+                      icon: state.isScanning
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : const Icon(Icons.bluetooth_searching),
+                      label: Text(
+                        state.isScanning ? 'Scanning...' : 'Scan for device',
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
         ),
       ),
     );
+  }
+
+  Future<void> _startScan(BuildContext context) async {
+    final granted = await BlePermissionHandler.requestPermissions();
+    if (!granted) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Bluetooth permissions required'),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+      }
+      return;
+    }
+    if (context.mounted) {
+      context.read<BleDeviceBloc>().add(BleStartScanRequested());
+    }
+  }
+
+  String _statusText(BleStatus status) {
+    switch (status) {
+      case BleStatus.initial:
+        return 'Press the button to find your device';
+      case BleStatus.scanning:
+        return 'Looking for FallDetector...';
+      case BleStatus.connecting:
+        return 'Connecting...';
+      case BleStatus.connected:
+        return 'Connected';
+      case BleStatus.disconnected:
+        return 'Disconnected';
+      case BleStatus.bluetoothOff:
+        return 'Bluetooth is off';
+      case BleStatus.error:
+        return 'Error occurred';
+      case BleStatus.scanComplete:
+        return 'Scan complete';
+    }
   }
 }
