@@ -1,3 +1,9 @@
+import '../../data/repositories/firebase/firebase_auth_repository.dart';
+import '../../data/repositories/firebase/firestore_connection_repository.dart';
+import '../../data/repositories/firebase/firestore_device_log_repository.dart';
+import '../../data/repositories/firebase/firestore_device_repository.dart';
+import '../../data/repositories/firebase/firestore_event_repository.dart';
+import '../../data/repositories/firebase/firestore_user_repository.dart';
 import '../../data/repositories/mock/mock_repositories.dart';
 import '../../domain/repositories/repositories.dart';
 import 'data_source_mode.dart';
@@ -58,8 +64,7 @@ class RepositoryContainer {
       case DataSourceMode.mock:
         return MockAuthRepository(store: _mockDataStore);
       case DataSourceMode.real:
-        // TODO: Return real implementation when available
-        throw UnimplementedError('Real AuthRepository not implemented');
+        return FirebaseAuthRepository();
     }
   }
 
@@ -68,7 +73,7 @@ class RepositoryContainer {
       case DataSourceMode.mock:
         return MockUserRepository(store: _mockDataStore);
       case DataSourceMode.real:
-        throw UnimplementedError('Real UserRepository not implemented');
+        return FirestoreUserRepository();
     }
   }
 
@@ -77,7 +82,7 @@ class RepositoryContainer {
       case DataSourceMode.mock:
         return MockDeviceRepository(store: _mockDataStore);
       case DataSourceMode.real:
-        throw UnimplementedError('Real DeviceRepository not implemented');
+        return FirestoreDeviceRepository();
     }
   }
 
@@ -86,7 +91,7 @@ class RepositoryContainer {
       case DataSourceMode.mock:
         return MockConnectionRepository(store: _mockDataStore);
       case DataSourceMode.real:
-        throw UnimplementedError('Real ConnectionRepository not implemented');
+        return FirestoreConnectionRepository();
     }
   }
 
@@ -95,7 +100,7 @@ class RepositoryContainer {
       case DataSourceMode.mock:
         return MockEventRepository(store: _mockDataStore);
       case DataSourceMode.real:
-        throw UnimplementedError('Real EventRepository not implemented');
+        return FirestoreEventRepository();
     }
   }
 
@@ -104,7 +109,7 @@ class RepositoryContainer {
       case DataSourceMode.mock:
         return MockDeviceLogRepository(store: _mockDataStore);
       case DataSourceMode.real:
-        throw UnimplementedError('Real DeviceLogRepository not implemented');
+        return FirestoreDeviceLogRepository();
     }
   }
 

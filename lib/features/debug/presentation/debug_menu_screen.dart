@@ -5,8 +5,6 @@ import '../../../core/di/di.dart';
 import '../../../core/restart/restart_widget.dart';
 import '../../../core/theme/app_colors.dart';
 
-enum AppEnvironment { development, staging, production }
-
 class DebugMenuScreen extends StatefulWidget {
   const DebugMenuScreen({super.key});
 
@@ -15,7 +13,6 @@ class DebugMenuScreen extends StatefulWidget {
 }
 
 class _DebugMenuScreenState extends State<DebugMenuScreen> {
-  AppEnvironment _currentEnvironment = AppEnvironment.development;
   late DataSourceMode _currentDataSource;
   final List<String> _logs = [];
 
@@ -28,18 +25,10 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _loadDataSourcePreference();
-  }
-
-  void _loadDataSourcePreference() {
-    final preference = context.read<DataSourcePreference>();
-    setState(() {
-      _currentDataSource = preference.mode;
-    });
+    _currentDataSource = context.read<DataSourcePreference>().mode;
   }
 
   void _loadLogs() {
-    // TODO: Load actual logs from a logging service
     setState(() {
       _logs.addAll([
         '[INFO] App started',
@@ -63,8 +52,6 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
           _buildWarningBanner(),
           const SizedBox(height: 16),
           _buildDataSourceSection(),
-          const Divider(),
-          _buildEnvironmentSection(),
           const Divider(),
           _buildDataSection(),
           const Divider(),
@@ -126,7 +113,7 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
               ),
               RadioListTile<DataSourceMode>(
                 title: const Text('Real Data'),
-                subtitle: const Text('Live data from backend (requires login)'),
+                subtitle: const Text('Live data from Firebase (requires login)'),
                 value: DataSourceMode.real,
               ),
             ],
@@ -141,20 +128,20 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
 
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (ctx) => AlertDialog(
         title: const Text('Switch Data Source?'),
         content: Text(
           mode == DataSourceMode.mock
               ? 'Switching to mock data will use demo data. The app will restart.'
-              : 'Switching to real data requires backend connection. The app will restart.',
+              : 'Switching to real data requires Firebase. The app will restart.',
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context, false),
+            onPressed: () => Navigator.pop(ctx, false),
             child: const Text('Cancel'),
           ),
           TextButton(
-            onPressed: () => Navigator.pop(context, true),
+            onPressed: () => Navigator.pop(ctx, true),
             child: const Text('Switch'),
           ),
         ],
@@ -164,63 +151,8 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
     if (confirmed == true && mounted) {
       final preference = context.read<DataSourcePreference>();
       await preference.setMode(mode);
-
-      if (mounted) {
-        RestartWidget.restartApp(context);
-      }
+      if (mounted) RestartWidget.restartApp(context);
     }
-  }
-
-  Widget _buildEnvironmentSection() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildSectionHeader('Environment'),
-        RadioGroup<AppEnvironment>(
-          groupValue: _currentEnvironment,
-          onChanged: (value) {
-            if (value != null) {
-              setState(() => _currentEnvironment = value);
-              _showRestartRequired();
-            }
-          },
-          child: Column(
-            children: AppEnvironment.values.map((env) {
-              return RadioListTile<AppEnvironment>(
-                title: Text(_environmentName(env)),
-                subtitle: Text(_environmentUrl(env)),
-                value: env,
-              );
-            }).toList(),
-          ),
-        ),
-      ],
-    );
-  }
-
-  String _environmentName(AppEnvironment env) {
-    return switch (env) {
-      AppEnvironment.development => 'Development',
-      AppEnvironment.staging => 'Staging',
-      AppEnvironment.production => 'Production',
-    };
-  }
-
-  String _environmentUrl(AppEnvironment env) {
-    return switch (env) {
-      AppEnvironment.development => 'dev.opora.app',
-      AppEnvironment.staging => 'staging.opora.app',
-      AppEnvironment.production => 'opora.app',
-    };
-  }
-
-  void _showRestartRequired() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Restart app to apply environment change'),
-        duration: Duration(seconds: 3),
-      ),
-    );
   }
 
   Widget _buildDataSection() {
@@ -240,7 +172,9 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
           leading: const Icon(Icons.refresh),
           title: const Text('Reset Mock Data'),
           subtitle: Text(
-            isMock ? 'Reset to default demo data' : 'Only available in mock mode',
+            isMock
+                ? 'Reset to default demo data'
+                : 'Only available in mock mode',
           ),
           enabled: isMock,
           onTap: isMock ? _resetMockData : null,
@@ -252,7 +186,7 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
   void _showClearDataDialog() {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (ctx) => AlertDialog(
         title: const Text('Clear Local Data?'),
         content: const Text(
           'This will remove all cached data and preferences. '
@@ -260,18 +194,15 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.pop(ctx),
             child: const Text('Cancel'),
           ),
           TextButton(
             onPressed: () {
-              Navigator.pop(context);
+              Navigator.pop(ctx);
               _clearLocalData();
             },
-            child: Text(
-              'Clear',
-              style: TextStyle(color: AppColors.error),
-            ),
+            child: Text('Clear', style: TextStyle(color: AppColors.error)),
           ),
         ],
       ),
@@ -279,9 +210,7 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
   }
 
   void _clearLocalData() {
-    final container = context.read<RepositoryContainer>();
-    container.clearAllData();
-
+    context.read<RepositoryContainer>().clearAllData();
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Local data cleared')),
     );
@@ -291,7 +220,6 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
     final container = context.read<RepositoryContainer>();
     container.clearAllData();
     container.seedDemoData();
-
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Mock data reset to defaults')),
     );
@@ -309,16 +237,6 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
           trailing: const Icon(Icons.chevron_right),
           onTap: _showLogsBottomSheet,
         ),
-        ListTile(
-          leading: const Icon(Icons.copy),
-          title: const Text('Copy Logs to Clipboard'),
-          onTap: _copyLogs,
-        ),
-        ListTile(
-          leading: const Icon(Icons.share),
-          title: const Text('Share Logs'),
-          onTap: _shareLogs,
-        ),
       ],
     );
   }
@@ -327,28 +245,25 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      builder: (context) => DraggableScrollableSheet(
+      builder: (ctx) => DraggableScrollableSheet(
         initialChildSize: 0.7,
         minChildSize: 0.3,
         maxChildSize: 0.95,
         expand: false,
-        builder: (context, scrollController) => Column(
+        builder: (ctx, scrollController) => Column(
           children: [
-            Container(
+            Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Text(
                     'Application Logs',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                   ),
                   IconButton(
                     icon: const Icon(Icons.close),
-                    onPressed: () => Navigator.pop(context),
+                    onPressed: () => Navigator.pop(ctx),
                   ),
                 ],
               ),
@@ -359,7 +274,7 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
                 controller: scrollController,
                 padding: const EdgeInsets.all(16),
                 itemCount: _logs.length,
-                itemBuilder: (context, index) {
+                itemBuilder: (ctx, index) {
                   final log = _logs[index];
                   return Padding(
                     padding: const EdgeInsets.symmetric(vertical: 4),
@@ -388,20 +303,6 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
     return Colors.black87;
   }
 
-  void _copyLogs() {
-    // TODO: Implement clipboard copy
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Logs copied to clipboard')),
-    );
-  }
-
-  void _shareLogs() {
-    // TODO: Implement share functionality
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Share not implemented yet')),
-    );
-  }
-
   Widget _buildDangerSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -423,7 +324,7 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
   void _showForceCrashDialog() {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (ctx) => AlertDialog(
         title: const Text('Force Crash?'),
         content: const Text(
           'This will crash the application. '
@@ -431,25 +332,18 @@ class _DebugMenuScreenState extends State<DebugMenuScreen> {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.pop(ctx),
             child: const Text('Cancel'),
           ),
           TextButton(
             onPressed: () {
-              Navigator.pop(context);
-              _forceCrash();
+              Navigator.pop(ctx);
+              throw Exception('Forced crash from debug menu');
             },
-            child: Text(
-              'Crash',
-              style: TextStyle(color: AppColors.error),
-            ),
+            child: Text('Crash', style: TextStyle(color: AppColors.error)),
           ),
         ],
       ),
     );
-  }
-
-  void _forceCrash() {
-    throw Exception('Forced crash from debug menu');
   }
 }

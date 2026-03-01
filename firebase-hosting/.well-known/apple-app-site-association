@@ -1,0 +1,6 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [{ "appID": "TEAMID.com.opora.mobile.app", "paths": ["/invite/*"] }]
+  }
+}

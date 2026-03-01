@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "812531984609",
+    "project_id": "fall-device-test",
+    "storage_bucket": "fall-device-test.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:812531984609:android:a2b32634ad565b60086fa0",
+        "android_client_info": {
+          "package_name": "com.opora.mobile.app.opora_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBc_xsCgNUL8Ma-F9ipZjAgYdpvZ8FWH1o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
