@@ -197,4 +197,50 @@ class L10nUk extends L10n {
 
   @override
   String get signOut => 'Вийти';
+
+  @override
+  String get setupTagline => 'Турбота та спокій\nу кожен момент';
+
+  @override
+  String get setupConnectDevice => 'Приєднати пристрій';
+
+  @override
+  String get setupAlreadyHaveAccount => 'Вже є акаунт?';
+
+  @override
+  String get setupLoginLink => 'Логін';
+
+  @override
+  String get loginTitle => 'Увійти';
+
+  @override
+  String get loginHeading => 'З поверненням';
+
+  @override
+  String get loginSubtitle => 'Увійдіть у свій акаунт';
+
+  @override
+  String get loginWithGoogle => 'Продовжити з Google';
+
+  @override
+  String get loginWithApple => 'Продовжити з Apple';
+
+  @override
+  String get inviteTitle => 'Прийняти запрошення';
+
+  @override
+  String inviteWearerId(String id) {
+    return 'ID користувача: $id';
+  }
+
+  @override
+  String inviteCode(String code) {
+    return 'Код запрошення: $code';
+  }
+
+  @override
+  String get inviteAccept => 'Прийняти та підключитися';
+
+  @override
+  String get inviteNotFound => 'Запрошення не знайдено або вже використано.';
 }

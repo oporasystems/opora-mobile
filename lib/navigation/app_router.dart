@@ -5,6 +5,7 @@ import '../features/history/presentation/history_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/invite/presentation/caregiver_registration_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
+import '../features/setup/presentation/login_screen.dart';
 import '../features/setup/presentation/setup_screen.dart';
 import '../l10n/app_localizations.dart';
 import 'auth_notifier.dart';
@@ -43,22 +44,31 @@ GoRouter buildRouter({
       // Leave the loading screen once initialized
       if (location == '/loading') return loggedIn ? '/home' : '/setup';
 
-      final onAuthRoute =
-          location == '/setup' || location.startsWith('/invite');
+      final onAuthRoute = location == '/setup' ||
+          location == '/login' ||
+          location.startsWith('/invite');
 
       if (!loggedIn && !onAuthRoute) return '/setup';
-      if (loggedIn && location == '/setup') return '/home';
+      if (loggedIn && (location == '/setup' || location == '/login')) {
+        return '/home';
+      }
 
       return null;
     },
     routes: [
       GoRoute(
         path: '/loading',
-        builder: (context, state) => const LoadingScreen(),
+        pageBuilder: (context, state) =>
+            const NoTransitionPage(child: LoadingScreen()),
       ),
       GoRoute(
         path: '/setup',
-        builder: (context, state) => const SetupScreen(),
+        pageBuilder: (context, state) =>
+            const NoTransitionPage(child: SetupScreen()),
+      ),
+      GoRoute(
+        path: '/login',
+        builder: (context, state) => const LoginScreen(),
       ),
       GoRoute(
         path: '/invite/:code',

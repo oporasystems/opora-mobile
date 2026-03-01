@@ -113,5 +113,33 @@
 
   "unpairDevice": "Відключити пристрій",
 
-  "signOut": "Вийти"
+  "signOut": "Вийти",
+
+  "setupTagline": "Турбота та спокій\nу кожен момент",
+
+  "setupConnectDevice": "Приєднати пристрій",
+
+  "setupAlreadyHaveAccount": "Вже є акаунт?",
+
+  "setupLoginLink": "Логін",
+
+  "loginTitle": "Увійти",
+
+  "loginHeading": "З поверненням",
+
+  "loginSubtitle": "Увійдіть у свій акаунт",
+
+  "loginWithGoogle": "Продовжити з Google",
+
+  "loginWithApple": "Продовжити з Apple",
+
+  "inviteTitle": "Прийняти запрошення",
+
+  "inviteWearerId": "ID користувача: {id}",
+
+  "inviteCode": "Код запрошення: {code}",
+
+  "inviteAccept": "Прийняти та підключитися",
+
+  "inviteNotFound": "Запрошення не знайдено або вже використано."
 }

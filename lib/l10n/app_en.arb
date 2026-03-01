@@ -324,5 +324,81 @@
   "signOut": "Sign out",
   "@signOut": {
     "description": "Sign out button"
+  },
+
+  "setupTagline": "Care and peace\nin every moment",
+  "@setupTagline": {
+    "description": "Welcome screen tagline"
+  },
+
+  "setupConnectDevice": "Connect device",
+  "@setupConnectDevice": {
+    "description": "CTA button on welcome screen"
+  },
+
+  "setupAlreadyHaveAccount": "Already have an account?",
+  "@setupAlreadyHaveAccount": {
+    "description": "Login prompt on welcome screen"
+  },
+
+  "setupLoginLink": "Login",
+  "@setupLoginLink": {
+    "description": "Login link on welcome screen"
+  },
+
+  "loginTitle": "Sign in",
+  "@loginTitle": {
+    "description": "Login screen app bar title"
+  },
+
+  "loginHeading": "Welcome back",
+  "@loginHeading": {
+    "description": "Login screen heading"
+  },
+
+  "loginSubtitle": "Sign in to your account",
+  "@loginSubtitle": {
+    "description": "Login screen subtitle"
+  },
+
+  "loginWithGoogle": "Continue with Google",
+  "@loginWithGoogle": {
+    "description": "Google sign-in button"
+  },
+
+  "loginWithApple": "Continue with Apple",
+  "@loginWithApple": {
+    "description": "Apple sign-in button"
+  },
+
+  "inviteTitle": "Accept Invite",
+  "@inviteTitle": {
+    "description": "Caregiver registration screen title"
+  },
+
+  "inviteWearerId": "Wearer ID: {id}",
+  "@inviteWearerId": {
+    "description": "Wearer ID label on invite screen",
+    "placeholders": {
+      "id": { "type": "String" }
+    }
+  },
+
+  "inviteCode": "Invite code: {code}",
+  "@inviteCode": {
+    "description": "Invite code label",
+    "placeholders": {
+      "code": { "type": "String" }
+    }
+  },
+
+  "inviteAccept": "Accept & Connect",
+  "@inviteAccept": {
+    "description": "Accept invite button"
+  },
+
+  "inviteNotFound": "Invite not found or already used.",
+  "@inviteNotFound": {
+    "description": "Error when invite code is invalid"
   }
 }

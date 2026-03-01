@@ -197,4 +197,50 @@ class L10nEn extends L10n {
 
   @override
   String get signOut => 'Sign out';
+
+  @override
+  String get setupTagline => 'Care and peace\nin every moment';
+
+  @override
+  String get setupConnectDevice => 'Connect device';
+
+  @override
+  String get setupAlreadyHaveAccount => 'Already have an account?';
+
+  @override
+  String get setupLoginLink => 'Login';
+
+  @override
+  String get loginTitle => 'Sign in';
+
+  @override
+  String get loginHeading => 'Welcome back';
+
+  @override
+  String get loginSubtitle => 'Sign in to your account';
+
+  @override
+  String get loginWithGoogle => 'Continue with Google';
+
+  @override
+  String get loginWithApple => 'Continue with Apple';
+
+  @override
+  String get inviteTitle => 'Accept Invite';
+
+  @override
+  String inviteWearerId(String id) {
+    return 'Wearer ID: $id';
+  }
+
+  @override
+  String inviteCode(String code) {
+    return 'Invite code: $code';
+  }
+
+  @override
+  String get inviteAccept => 'Accept & Connect';
+
+  @override
+  String get inviteNotFound => 'Invite not found or already used.';
 }

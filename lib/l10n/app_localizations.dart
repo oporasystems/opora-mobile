@@ -438,6 +438,90 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Sign out'**
   String get signOut;
+
+  /// Welcome screen tagline
+  ///
+  /// In en, this message translates to:
+  /// **'Care and peace\nin every moment'**
+  String get setupTagline;
+
+  /// CTA button on welcome screen
+  ///
+  /// In en, this message translates to:
+  /// **'Connect device'**
+  String get setupConnectDevice;
+
+  /// Login prompt on welcome screen
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get setupAlreadyHaveAccount;
+
+  /// Login link on welcome screen
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get setupLoginLink;
+
+  /// Login screen app bar title
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get loginTitle;
+
+  /// Login screen heading
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get loginHeading;
+
+  /// Login screen subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to your account'**
+  String get loginSubtitle;
+
+  /// Google sign-in button
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get loginWithGoogle;
+
+  /// Apple sign-in button
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Apple'**
+  String get loginWithApple;
+
+  /// Caregiver registration screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Accept Invite'**
+  String get inviteTitle;
+
+  /// Wearer ID label on invite screen
+  ///
+  /// In en, this message translates to:
+  /// **'Wearer ID: {id}'**
+  String inviteWearerId(String id);
+
+  /// Invite code label
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code: {code}'**
+  String inviteCode(String code);
+
+  /// Accept invite button
+  ///
+  /// In en, this message translates to:
+  /// **'Accept & Connect'**
+  String get inviteAccept;
+
+  /// Error when invite code is invalid
+  ///
+  /// In en, this message translates to:
+  /// **'Invite not found or already used.'**
+  String get inviteNotFound;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

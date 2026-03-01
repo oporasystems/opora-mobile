@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../domain/models/connection.dart';
 import '../../../domain/repositories/auth_repository.dart';
 import '../../../domain/repositories/connection_repository.dart';
+import '../../../l10n/app_localizations.dart';
 
 class CaregiverRegistrationScreen extends StatefulWidget {
   final String code;
@@ -51,22 +52,16 @@ class _CaregiverRegistrationScreenState
     if (connection == null) return;
 
     try {
-      final user = await authRepo.getCurrentUser();
+      var user = await authRepo.getCurrentUser();
       if (user == null) {
-        // Sign in first, then activate
         await authRepo.signInWithGoogle();
-        final signedIn = await authRepo.getCurrentUser();
-        if (signedIn == null || !mounted) return;
-        await connRepo.activateConnection(
-          connectionId: connection.id,
-          caregiverId: signedIn.id,
-        );
-      } else {
-        await connRepo.activateConnection(
-          connectionId: connection.id,
-          caregiverId: user.id,
-        );
+        user = await authRepo.getCurrentUser();
+        if (user == null || !mounted) return;
       }
+      await connRepo.activateConnection(
+        connectionId: connection.id,
+        caregiverId: user.id,
+      );
       if (mounted) context.go('/home');
     } catch (e) {
       if (mounted) {
@@ -79,13 +74,15 @@ class _CaregiverRegistrationScreenState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = L10n.of(context)!;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Accept Invite')),
-      body: _buildBody(),
+      appBar: AppBar(title: Text(l10n.inviteTitle)),
+      body: _buildBody(l10n),
     );
   }
 
-  Widget _buildBody() {
+  Widget _buildBody(L10n l10n) {
     if (_loading) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -96,7 +93,7 @@ class _CaregiverRegistrationScreenState
 
     final connection = _connection;
     if (connection == null) {
-      return const Center(child: Text('Invite not found or already used.'));
+      return Center(child: Text(l10n.inviteNotFound));
     }
 
     return Center(
@@ -108,13 +105,13 @@ class _CaregiverRegistrationScreenState
             const Icon(Icons.link, size: 64),
             const SizedBox(height: 24),
             Text(
-              'Wearer ID: ${connection.wearerId}',
+              l10n.inviteWearerId(connection.wearerId),
               style: Theme.of(context).textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             Text(
-              'Invite code: ${connection.inviteCode}',
+              l10n.inviteCode(connection.inviteCode),
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             const SizedBox(height: 48),
@@ -122,7 +119,7 @@ class _CaregiverRegistrationScreenState
               width: double.infinity,
               child: FilledButton(
                 onPressed: _accept,
-                child: const Text('Accept & Connect'),
+                child: Text(l10n.inviteAccept),
               ),
             ),
           ],
