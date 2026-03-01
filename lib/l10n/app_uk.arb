@@ -1,0 +1,117 @@
+{
+  "@@locale": "uk",
+
+  "appTitle": "Опора",
+
+  "tabHome": "Головна",
+
+  "tabHistory": "Історія",
+
+  "tabSettings": "Налаштування",
+
+  "homeWelcome": "Ласкаво просимо до Опори",
+
+  "deviceConnected": "Пристрій підключено",
+
+  "deviceDisconnected": "Пристрій відключено",
+
+  "batteryLevel": "Батарея: {level}%",
+
+  "lastSync": "Остання синхронізація: {time}",
+
+  "recentEvents": "Останні події",
+
+  "noEvents": "Подій поки немає",
+
+  "allGood": "Все добре",
+
+  "roleWearer": "Я ношу пристрій",
+
+  "roleCaregiver": "Я близька людина",
+
+  "caregiver": "Близька людина",
+
+  "wearer": "Користувач пристрою",
+
+  "scanForDevices": "Шукати пристрої",
+
+  "scanning": "Пошук...",
+
+  "connecting": "Підключення...",
+
+  "deviceAdded": "Пристрій додано!",
+
+  "continueButton": "Продовжити",
+
+  "settingsAccount": "Акаунт",
+
+  "settingsDeleteAccount": "Видалити акаунт",
+
+  "settingsPrivacyPolicy": "Політика конфіденційності",
+
+  "settingsTermsOfService": "Умови використання",
+
+  "settingsAnalytics": "Аналітика",
+
+  "settingsAnalyticsDescription": "Допоможіть покращити додаток, надсилаючи анонімні дані використання",
+
+  "settingsAbout": "Про додаток",
+
+  "settingsVersion": "Версія {version}",
+
+  "settingsDevice": "Пристрій",
+
+  "settingsNotifications": "Сповіщення",
+
+  "settingsConnectionLostAlert": "Сповіщення про втрату зв'язку",
+
+  "permissionsRequired": "Потрібен дозвіл на Bluetooth",
+
+  "permissionsDenied": "Дозвіл на Bluetooth відхилено. Відкрити налаштування?",
+
+  "openSettings": "Налаштування",
+
+  "addYourDevice": "Додайте свій пристрій",
+
+  "signalStrong": "Сигнал: Сильний",
+
+  "signalMedium": "Сигнал: Середній",
+
+  "signalWeak": "Сигнал: Слабкий",
+
+  "lowBattery": "Низький заряд",
+
+  "connectDeviceHint": "Підключіть пристрій для виявлення падінь, щоб почати",
+
+  "fallDetected": "Виявлено падіння",
+
+  "justNow": "Щойно",
+
+  "minutesAgo": "{count} хв тому",
+
+  "hoursAgo": "{count} год тому",
+
+  "daysAgo": "{count} дн тому",
+
+  "eventStatusNew": "Нова",
+
+  "eventStatusAcknowledged": "Переглянуто",
+
+  "eventStatusResolved": "Вирішено",
+
+  "viewAll": "Дивитись все",
+
+  "noDevicePaired": "Пристрій не підключено",
+
+  "pairDevice": "Підключити пристрій",
+
+  "firmware": "Прошивка",
+
+  "pairedOn": "Підключено {date}",
+
+  "lastSeen": "Останній зв'язок: {time}",
+
+  "unpairDevice": "Відключити пристрій",
+
+  "signOut": "Вийти"
+}

@@ -1,0 +1,328 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "Opora",
+  "@appTitle": {
+    "description": "The application title"
+  },
+
+  "tabHome": "Home",
+  "@tabHome": {
+    "description": "Home tab label"
+  },
+
+  "tabHistory": "History",
+  "@tabHistory": {
+    "description": "History tab label"
+  },
+
+  "tabSettings": "Settings",
+  "@tabSettings": {
+    "description": "Settings tab label"
+  },
+
+  "homeWelcome": "Welcome to Opora",
+  "@homeWelcome": {
+    "description": "Welcome message on home screen"
+  },
+
+  "deviceConnected": "Device connected",
+  "@deviceConnected": {
+    "description": "Status when device is connected"
+  },
+
+  "deviceDisconnected": "Device disconnected",
+  "@deviceDisconnected": {
+    "description": "Status when device is disconnected"
+  },
+
+  "batteryLevel": "Battery: {level}%",
+  "@batteryLevel": {
+    "description": "Battery level indicator",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+
+  "lastSync": "Last sync: {time}",
+  "@lastSync": {
+    "description": "Last synchronization time",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+
+  "recentEvents": "Recent events",
+  "@recentEvents": {
+    "description": "Recent events section title"
+  },
+
+  "noEvents": "No events yet",
+  "@noEvents": {
+    "description": "Message when there are no events"
+  },
+
+  "allGood": "All good",
+  "@allGood": {
+    "description": "Status indicating everything is fine"
+  },
+
+  "roleWearer": "I wear the device",
+  "@roleWearer": {
+    "description": "Role selection for device wearer"
+  },
+
+  "roleCaregiver": "I'm a caregiver",
+  "@roleCaregiver": {
+    "description": "Role selection for caregiver"
+  },
+
+  "caregiver": "Caregiver",
+  "@caregiver": {
+    "description": "Caregiver noun"
+  },
+
+  "wearer": "Wearer",
+  "@wearer": {
+    "description": "Device wearer noun"
+  },
+
+  "scanForDevices": "Scan for devices",
+  "@scanForDevices": {
+    "description": "Button to start scanning for BLE devices"
+  },
+
+  "scanning": "Scanning...",
+  "@scanning": {
+    "description": "Status while scanning for devices"
+  },
+
+  "connecting": "Connecting...",
+  "@connecting": {
+    "description": "Status while connecting to device"
+  },
+
+  "deviceAdded": "Device added!",
+  "@deviceAdded": {
+    "description": "Success message when device is paired"
+  },
+
+  "continueButton": "Continue",
+  "@continueButton": {
+    "description": "Continue button label"
+  },
+
+  "settingsAccount": "Account",
+  "@settingsAccount": {
+    "description": "Account settings section"
+  },
+
+  "settingsDeleteAccount": "Delete account",
+  "@settingsDeleteAccount": {
+    "description": "Delete account option"
+  },
+
+  "settingsPrivacyPolicy": "Privacy Policy",
+  "@settingsPrivacyPolicy": {
+    "description": "Privacy policy link"
+  },
+
+  "settingsTermsOfService": "Terms of Service",
+  "@settingsTermsOfService": {
+    "description": "Terms of service link"
+  },
+
+  "settingsAnalytics": "Analytics",
+  "@settingsAnalytics": {
+    "description": "Analytics settings section"
+  },
+
+  "settingsAnalyticsDescription": "Help improve the app by sharing anonymous usage data",
+  "@settingsAnalyticsDescription": {
+    "description": "Analytics toggle description"
+  },
+
+  "settingsAbout": "About",
+  "@settingsAbout": {
+    "description": "About section"
+  },
+
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "description": "App version",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+
+  "settingsDevice": "Device",
+  "@settingsDevice": {
+    "description": "Device settings section"
+  },
+
+  "settingsNotifications": "Notifications",
+  "@settingsNotifications": {
+    "description": "Notifications settings section"
+  },
+
+  "settingsConnectionLostAlert": "Connection lost alerts",
+  "@settingsConnectionLostAlert": {
+    "description": "Toggle for connection lost notifications"
+  },
+
+  "permissionsRequired": "Bluetooth permissions required",
+  "@permissionsRequired": {
+    "description": "Message when permissions are needed"
+  },
+
+  "permissionsDenied": "Bluetooth permissions denied. Open settings?",
+  "@permissionsDenied": {
+    "description": "Message when permissions are permanently denied"
+  },
+
+  "openSettings": "Settings",
+  "@openSettings": {
+    "description": "Button to open app settings"
+  },
+
+  "addYourDevice": "Add your device",
+  "@addYourDevice": {
+    "description": "Title for device pairing screen"
+  },
+
+  "signalStrong": "Signal: Strong",
+  "@signalStrong": {
+    "description": "Strong signal indicator"
+  },
+
+  "signalMedium": "Signal: Medium",
+  "@signalMedium": {
+    "description": "Medium signal indicator"
+  },
+
+  "signalWeak": "Signal: Weak",
+  "@signalWeak": {
+    "description": "Weak signal indicator"
+  },
+
+  "lowBattery": "Low battery",
+  "@lowBattery": {
+    "description": "Low battery warning"
+  },
+
+  "connectDeviceHint": "Connect your fall detection device to get started",
+  "@connectDeviceHint": {
+    "description": "Hint when no device is connected"
+  },
+
+  "fallDetected": "Fall detected",
+  "@fallDetected": {
+    "description": "Fall event title"
+  },
+
+  "justNow": "Just now",
+  "@justNow": {
+    "description": "Time indicator for very recent"
+  },
+
+  "minutesAgo": "{count} min ago",
+  "@minutesAgo": {
+    "description": "Time indicator for minutes ago",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "hoursAgo": "{count}h ago",
+  "@hoursAgo": {
+    "description": "Time indicator for hours ago",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "daysAgo": "{count}d ago",
+  "@daysAgo": {
+    "description": "Time indicator for days ago",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "eventStatusNew": "New",
+  "@eventStatusNew": {
+    "description": "New event status"
+  },
+
+  "eventStatusAcknowledged": "Acknowledged",
+  "@eventStatusAcknowledged": {
+    "description": "Acknowledged event status"
+  },
+
+  "eventStatusResolved": "Resolved",
+  "@eventStatusResolved": {
+    "description": "Resolved event status"
+  },
+
+  "viewAll": "View all",
+  "@viewAll": {
+    "description": "View all link"
+  },
+
+  "noDevicePaired": "No device paired",
+  "@noDevicePaired": {
+    "description": "Status when no device is paired"
+  },
+
+  "pairDevice": "Pair device",
+  "@pairDevice": {
+    "description": "Button to pair a device"
+  },
+
+  "firmware": "Firmware",
+  "@firmware": {
+    "description": "Firmware label"
+  },
+
+  "pairedOn": "Paired on {date}",
+  "@pairedOn": {
+    "description": "Paired date label",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+
+  "lastSeen": "Last seen: {time}",
+  "@lastSeen": {
+    "description": "Last seen time",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+
+  "unpairDevice": "Unpair device",
+  "@unpairDevice": {
+    "description": "Unpair device button"
+  },
+
+  "signOut": "Sign out",
+  "@signOut": {
+    "description": "Sign out button"
+  }
+}

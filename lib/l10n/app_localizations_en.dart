@@ -1,0 +1,200 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class L10nEn extends L10n {
+  L10nEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Opora';
+
+  @override
+  String get tabHome => 'Home';
+
+  @override
+  String get tabHistory => 'History';
+
+  @override
+  String get tabSettings => 'Settings';
+
+  @override
+  String get homeWelcome => 'Welcome to Opora';
+
+  @override
+  String get deviceConnected => 'Device connected';
+
+  @override
+  String get deviceDisconnected => 'Device disconnected';
+
+  @override
+  String batteryLevel(int level) {
+    return 'Battery: $level%';
+  }
+
+  @override
+  String lastSync(String time) {
+    return 'Last sync: $time';
+  }
+
+  @override
+  String get recentEvents => 'Recent events';
+
+  @override
+  String get noEvents => 'No events yet';
+
+  @override
+  String get allGood => 'All good';
+
+  @override
+  String get roleWearer => 'I wear the device';
+
+  @override
+  String get roleCaregiver => 'I\'m a caregiver';
+
+  @override
+  String get caregiver => 'Caregiver';
+
+  @override
+  String get wearer => 'Wearer';
+
+  @override
+  String get scanForDevices => 'Scan for devices';
+
+  @override
+  String get scanning => 'Scanning...';
+
+  @override
+  String get connecting => 'Connecting...';
+
+  @override
+  String get deviceAdded => 'Device added!';
+
+  @override
+  String get continueButton => 'Continue';
+
+  @override
+  String get settingsAccount => 'Account';
+
+  @override
+  String get settingsDeleteAccount => 'Delete account';
+
+  @override
+  String get settingsPrivacyPolicy => 'Privacy Policy';
+
+  @override
+  String get settingsTermsOfService => 'Terms of Service';
+
+  @override
+  String get settingsAnalytics => 'Analytics';
+
+  @override
+  String get settingsAnalyticsDescription =>
+      'Help improve the app by sharing anonymous usage data';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get settingsDevice => 'Device';
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get settingsConnectionLostAlert => 'Connection lost alerts';
+
+  @override
+  String get permissionsRequired => 'Bluetooth permissions required';
+
+  @override
+  String get permissionsDenied =>
+      'Bluetooth permissions denied. Open settings?';
+
+  @override
+  String get openSettings => 'Settings';
+
+  @override
+  String get addYourDevice => 'Add your device';
+
+  @override
+  String get signalStrong => 'Signal: Strong';
+
+  @override
+  String get signalMedium => 'Signal: Medium';
+
+  @override
+  String get signalWeak => 'Signal: Weak';
+
+  @override
+  String get lowBattery => 'Low battery';
+
+  @override
+  String get connectDeviceHint =>
+      'Connect your fall detection device to get started';
+
+  @override
+  String get fallDetected => 'Fall detected';
+
+  @override
+  String get justNow => 'Just now';
+
+  @override
+  String minutesAgo(int count) {
+    return '$count min ago';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    return '${count}h ago';
+  }
+
+  @override
+  String daysAgo(int count) {
+    return '${count}d ago';
+  }
+
+  @override
+  String get eventStatusNew => 'New';
+
+  @override
+  String get eventStatusAcknowledged => 'Acknowledged';
+
+  @override
+  String get eventStatusResolved => 'Resolved';
+
+  @override
+  String get viewAll => 'View all';
+
+  @override
+  String get noDevicePaired => 'No device paired';
+
+  @override
+  String get pairDevice => 'Pair device';
+
+  @override
+  String get firmware => 'Firmware';
+
+  @override
+  String pairedOn(String date) {
+    return 'Paired on $date';
+  }
+
+  @override
+  String lastSeen(String time) {
+    return 'Last seen: $time';
+  }
+
+  @override
+  String get unpairDevice => 'Unpair device';
+
+  @override
+  String get signOut => 'Sign out';
+}
