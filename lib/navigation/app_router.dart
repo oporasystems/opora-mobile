@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 import '../features/history/presentation/history_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/invite/presentation/caregiver_registration_screen.dart';
+import '../features/pairing/presentation/pairing_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
+import '../features/setup/presentation/create_account_screen.dart';
 import '../features/setup/presentation/login_screen.dart';
 import '../features/setup/presentation/setup_screen.dart';
 import '../l10n/app_localizations.dart';
@@ -46,6 +48,8 @@ GoRouter buildRouter({
 
       final onAuthRoute = location == '/setup' ||
           location == '/login' ||
+          location == '/pairing' ||
+          location == '/create-account' ||
           location.startsWith('/invite');
 
       if (!loggedIn && !onAuthRoute) return '/setup';
@@ -69,6 +73,17 @@ GoRouter buildRouter({
       GoRoute(
         path: '/login',
         builder: (context, state) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: '/pairing',
+        builder: (context, state) => const PairingScreen(),
+      ),
+      GoRoute(
+        path: '/create-account',
+        builder: (context, state) => CreateAccountScreen(
+          deviceId: state.uri.queryParameters['deviceId'],
+          deviceName: state.uri.queryParameters['deviceName'],
+        ),
       ),
       GoRoute(
         path: '/invite/:code',

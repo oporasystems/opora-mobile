@@ -243,4 +243,55 @@ class L10nEn extends L10n {
 
   @override
   String get inviteNotFound => 'Invite not found or already used.';
+
+  @override
+  String get pairingTitle => 'Connect Device';
+
+  @override
+  String get pairingReady => 'Ready to scan';
+
+  @override
+  String get pairingRetry => 'Try again';
+
+  @override
+  String get pairingStop => 'Stop scanning';
+
+  @override
+  String get pairingBluetoothOff => 'Bluetooth is off';
+
+  @override
+  String get pairingBluetoothOffHint =>
+      'Turn on Bluetooth in Settings to find nearby devices.';
+
+  @override
+  String get pairingPermissionHint =>
+      'Bluetooth access is needed to find your device. Enable it in Settings.';
+
+  @override
+  String get pairingSearching => 'Looking for devices nearby…';
+
+  @override
+  String get pairingNoDevices =>
+      'No devices found.\nMake sure your device is on and nearby.';
+
+  @override
+  String get pairingError => 'Connection error';
+
+  @override
+  String get pairingSuccess => 'Device connected!';
+
+  @override
+  String get createAccountHeading => 'Almost there!';
+
+  @override
+  String get createAccountSubtitle =>
+      'Your device is paired and ready. Create an account to activate fall monitoring and keep your loved ones informed.';
+
+  @override
+  String get createAccountWearerHint =>
+      'You\'ll wear the device and it will monitor your safety.';
+
+  @override
+  String get createAccountCaregiverHint =>
+      'You\'ll receive alerts and monitor your loved one.';
 }

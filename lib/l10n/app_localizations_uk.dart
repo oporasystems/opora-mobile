@@ -243,4 +243,55 @@ class L10nUk extends L10n {
 
   @override
   String get inviteNotFound => 'Запрошення не знайдено або вже використано.';
+
+  @override
+  String get pairingTitle => 'Підключити пристрій';
+
+  @override
+  String get pairingReady => 'Готово до пошуку';
+
+  @override
+  String get pairingRetry => 'Спробувати знову';
+
+  @override
+  String get pairingStop => 'Зупинити пошук';
+
+  @override
+  String get pairingBluetoothOff => 'Bluetooth вимкнено';
+
+  @override
+  String get pairingBluetoothOffHint =>
+      'Увімкніть Bluetooth у налаштуваннях, щоб знайти пристрої поруч.';
+
+  @override
+  String get pairingPermissionHint =>
+      'Для пошуку пристрою потрібен доступ до Bluetooth. Увімкніть його у налаштуваннях.';
+
+  @override
+  String get pairingSearching => 'Шукаємо пристрої поруч…';
+
+  @override
+  String get pairingNoDevices =>
+      'Пристроїв не знайдено.\nПереконайтесь, що пристрій увімкнено і знаходиться поруч.';
+
+  @override
+  String get pairingError => 'Помилка підключення';
+
+  @override
+  String get pairingSuccess => 'Пристрій підключено!';
+
+  @override
+  String get createAccountHeading => 'Майже готово!';
+
+  @override
+  String get createAccountSubtitle =>
+      'Пристрій підключено та готовий до роботи. Створіть акаунт, щоб активувати моніторинг падінь і тримати близьких в курсі.';
+
+  @override
+  String get createAccountWearerHint =>
+      'Ви будете носити пристрій, який стежитиме за вашою безпекою.';
+
+  @override
+  String get createAccountCaregiverHint =>
+      'Ви отримуватимете сповіщення та стежитимете за близькою людиною.';
 }

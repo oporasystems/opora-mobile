@@ -400,5 +400,80 @@
   "inviteNotFound": "Invite not found or already used.",
   "@inviteNotFound": {
     "description": "Error when invite code is invalid"
+  },
+
+  "pairingTitle": "Connect Device",
+  "@pairingTitle": {
+    "description": "Pairing screen app bar title"
+  },
+
+  "pairingReady": "Ready to scan",
+  "@pairingReady": {
+    "description": "Status when BLE is ready but not yet scanning"
+  },
+
+  "pairingRetry": "Try again",
+  "@pairingRetry": {
+    "description": "Retry button on pairing error state"
+  },
+
+  "pairingStop": "Stop scanning",
+  "@pairingStop": {
+    "description": "Stop scanning button"
+  },
+
+  "pairingBluetoothOff": "Bluetooth is off",
+  "@pairingBluetoothOff": {
+    "description": "Error title when Bluetooth is disabled"
+  },
+
+  "pairingBluetoothOffHint": "Turn on Bluetooth in Settings to find nearby devices.",
+  "@pairingBluetoothOffHint": {
+    "description": "Hint when Bluetooth is disabled"
+  },
+
+  "pairingPermissionHint": "Bluetooth access is needed to find your device. Enable it in Settings.",
+  "@pairingPermissionHint": {
+    "description": "Hint when Bluetooth permissions are denied"
+  },
+
+  "pairingSearching": "Looking for devices nearby…",
+  "@pairingSearching": {
+    "description": "Placeholder while scanning with no results yet"
+  },
+
+  "pairingNoDevices": "No devices found.\nMake sure your device is on and nearby.",
+  "@pairingNoDevices": {
+    "description": "Placeholder when scan finished with no results"
+  },
+
+  "pairingError": "Connection error",
+  "@pairingError": {
+    "description": "Error title on BLE error state"
+  },
+
+  "pairingSuccess": "Device connected!",
+  "@pairingSuccess": {
+    "description": "Success message after BLE connection"
+  },
+
+  "createAccountHeading": "Almost there!",
+  "@createAccountHeading": {
+    "description": "Create account screen heading"
+  },
+
+  "createAccountSubtitle": "Your device is paired and ready. Create an account to activate fall monitoring and keep your loved ones informed.",
+  "@createAccountSubtitle": {
+    "description": "Create account screen subtitle"
+  },
+
+  "createAccountWearerHint": "You'll wear the device and it will monitor your safety.",
+  "@createAccountWearerHint": {
+    "description": "Wearer role description on create account screen"
+  },
+
+  "createAccountCaregiverHint": "You'll receive alerts and monitor your loved one.",
+  "@createAccountCaregiverHint": {
+    "description": "Caregiver role description on create account screen"
   }
 }

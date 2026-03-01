@@ -522,6 +522,96 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Invite not found or already used.'**
   String get inviteNotFound;
+
+  /// Pairing screen app bar title
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Device'**
+  String get pairingTitle;
+
+  /// Status when BLE is ready but not yet scanning
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to scan'**
+  String get pairingReady;
+
+  /// Retry button on pairing error state
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get pairingRetry;
+
+  /// Stop scanning button
+  ///
+  /// In en, this message translates to:
+  /// **'Stop scanning'**
+  String get pairingStop;
+
+  /// Error title when Bluetooth is disabled
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth is off'**
+  String get pairingBluetoothOff;
+
+  /// Hint when Bluetooth is disabled
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Bluetooth in Settings to find nearby devices.'**
+  String get pairingBluetoothOffHint;
+
+  /// Hint when Bluetooth permissions are denied
+  ///
+  /// In en, this message translates to:
+  /// **'Bluetooth access is needed to find your device. Enable it in Settings.'**
+  String get pairingPermissionHint;
+
+  /// Placeholder while scanning with no results yet
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for devices nearby…'**
+  String get pairingSearching;
+
+  /// Placeholder when scan finished with no results
+  ///
+  /// In en, this message translates to:
+  /// **'No devices found.\nMake sure your device is on and nearby.'**
+  String get pairingNoDevices;
+
+  /// Error title on BLE error state
+  ///
+  /// In en, this message translates to:
+  /// **'Connection error'**
+  String get pairingError;
+
+  /// Success message after BLE connection
+  ///
+  /// In en, this message translates to:
+  /// **'Device connected!'**
+  String get pairingSuccess;
+
+  /// Create account screen heading
+  ///
+  /// In en, this message translates to:
+  /// **'Almost there!'**
+  String get createAccountHeading;
+
+  /// Create account screen subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Your device is paired and ready. Create an account to activate fall monitoring and keep your loved ones informed.'**
+  String get createAccountSubtitle;
+
+  /// Wearer role description on create account screen
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll wear the device and it will monitor your safety.'**
+  String get createAccountWearerHint;
+
+  /// Caregiver role description on create account screen
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll receive alerts and monitor your loved one.'**
+  String get createAccountCaregiverHint;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

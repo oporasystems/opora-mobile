@@ -204,7 +204,7 @@ class _SetupScreenState extends State<SetupScreen>
     return Column(
       children: [
         FilledButton.icon(
-          onPressed: () => context.push('/login'),
+          onPressed: () => context.push('/pairing'),
           icon: const Icon(Icons.sensors_rounded),
           label: Text(l10n.setupConnectDevice),
         ),
