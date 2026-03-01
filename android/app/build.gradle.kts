@@ -31,6 +31,18 @@ android {
         versionName = flutter.versionName
     }
 
+    flavorDimensions += "env"
+    productFlavors {
+        create("staging") {
+            dimension = "env"
+            applicationId = "com.opora.mobile.app.opora_mobile"
+        }
+        create("prod") {
+            dimension = "env"
+            applicationId = "com.opora.mobile.app.prod"
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
