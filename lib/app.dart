@@ -118,21 +118,37 @@ class _HomePage extends StatelessWidget {
 
   Future<void> _startScan(BuildContext context) async {
     dev.log('Scan button pressed, requesting permissions...', name: 'UI');
-    final granted = await BlePermissionHandler.requestPermissions();
-    dev.log('Permissions granted: $granted', name: 'UI');
-    if (!granted) {
-      if (context.mounted) {
+    final result = await BlePermissionHandler.requestPermissions();
+    dev.log('Permission result: $result', name: 'UI');
+
+    if (!context.mounted) return;
+
+    switch (result) {
+      case BlePermissionResult.granted:
+        context.read<BleDeviceBloc>().add(BleStartScanRequested());
+        break;
+
+      case BlePermissionResult.denied:
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Bluetooth permissions required'),
             behavior: SnackBarBehavior.floating,
           ),
         );
-      }
-      return;
-    }
-    if (context.mounted) {
-      context.read<BleDeviceBloc>().add(BleStartScanRequested());
+        break;
+
+      case BlePermissionResult.permanentlyDenied:
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: const Text('Bluetooth permissions denied. Open settings?'),
+            behavior: SnackBarBehavior.floating,
+            action: SnackBarAction(
+              label: 'Settings',
+              onPressed: () => BlePermissionHandler.openSettings(),
+            ),
+          ),
+        );
+        break;
     }
   }
 
